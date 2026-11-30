@@ -1,0 +1,73 @@
+<%# UPDATE - same form as add, but fields are pre-filled from the existing document %>
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<main class="container my-5">
+  <div class="row">
+    <div class="col-md-6 offset-md-3">
+      <h1><%= title %></h1>
+
+      <form method="POST" action="/assignments/edit/<%= assignment._id %>" class="mt-4">
+
+        <%# Pre-filled title %>
+        <div class="mb-3">
+          <label for="titleField" class="form-label">Assignment Title</label>
+          <input type="text" class="form-control" id="titleField" name="title"
+                 value="<%= assignment.title %>" required>
+        </div>
+
+        <%# Pre-filled course %>
+        <div class="mb-3">
+          <label for="courseField" class="form-label">Course</label>
+          <input type="text" class="form-control" id="courseField" name="course"
+                 value="<%= assignment.course %>" required>
+        </div>
+
+        <%# Pre-filled due date %>
+        <div class="mb-3">
+          <label for="dueDateField" class="form-label">Due Date</label>
+          <input type="date" class="form-control" id="dueDateField" name="dueDate"
+                 value="<%= assignment.dueDate %>" required>
+        </div>
+
+        <%# Priority dropdown - 'selected' on whichever value matches %>
+        <div class="mb-3">
+          <label for="priorityField" class="form-label">Priority</label>
+          <select class="form-select" id="priorityField" name="priority" required>
+            <option value="High"   <%= assignment.priority === 'High'   ? 'selected' : '' %>>High</option>
+            <option value="Medium" <%= assignment.priority === 'Medium' ? 'selected' : '' %>>Medium</option>
+            <option value="Low"    <%= assignment.priority === 'Low'    ? 'selected' : '' %>>Low</option>
+          </select>
+        </div>
+
+        <%# Status dropdown - same 'selected' pattern %>
+        <div class="mb-3">
+          <label for="statusField" class="form-label">Status</label>
+          <select class="form-select" id="statusField" name="status" required>
+            <option value="Not Started" <%= assignment.status === 'Not Started' ? 'selected' : '' %>>Not Started</option>
+            <option value="In Progress" <%= assignment.status === 'In Progress' ? 'selected' : '' %>>In Progress</option>
+            <option value="Completed"   <%= assignment.status === 'Completed'   ? 'selected' : '' %>>Completed</option>
+          </select>
+        </div>
+
+        <%# Description - textarea value goes between the tags, not in an attribute %>
+        <div class="mb-3">
+          <label for="descriptionField" class="form-label">Description (optional)</label>
+          <textarea class="form-control" id="descriptionField" name="description"
+                    rows="3"><%= assignment.description %></textarea>
+        </div>
+
+        <%# Submit and cancel buttons %>
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-floppy-disk"></i> Update Assignment
+        </button>
+        <a href="/assignments" class="btn btn-warning">
+          <i class="fas fa-xmark"></i> Cancel
+        </a>
+
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

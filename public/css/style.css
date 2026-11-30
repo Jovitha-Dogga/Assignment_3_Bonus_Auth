@@ -1,0 +1,16 @@
+/* Sticky footer - body fills the page, main grows, footer stays at bottom */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Keep table cell text vertically centred */
+.table td,
+.table th {
+  vertical-align: middle;
+}

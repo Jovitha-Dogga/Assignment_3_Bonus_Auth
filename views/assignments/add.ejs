@@ -1,0 +1,74 @@
+<%# CREATE - empty form; POST to the same URL saves a new assignment %>
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<main class="container my-5">
+  <div class="row">
+    <div class="col-md-6 offset-md-3">
+      <h1><%= title %></h1>
+
+      <form method="POST" action="/assignments/add" class="mt-4">
+
+        <%# Title field %>
+        <div class="mb-3">
+          <label for="titleField" class="form-label">Assignment Title</label>
+          <input type="text" class="form-control" id="titleField" name="title"
+                 placeholder="e.g. Lab 5 Report" required>
+        </div>
+
+        <%# Course field %>
+        <div class="mb-3">
+          <label for="courseField" class="form-label">Course</label>
+          <input type="text" class="form-control" id="courseField" name="course"
+                 placeholder="e.g. INFR3120U" required>
+        </div>
+
+        <%# Due date picker %>
+        <div class="mb-3">
+          <label for="dueDateField" class="form-label">Due Date</label>
+          <input type="date" class="form-control" id="dueDateField" name="dueDate" required>
+        </div>
+
+        <%# Priority dropdown %>
+        <div class="mb-3">
+          <label for="priorityField" class="form-label">Priority</label>
+          <select class="form-select" id="priorityField" name="priority" required>
+            <option value="">Select priority…</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <%# Status dropdown %>
+        <div class="mb-3">
+          <label for="statusField" class="form-label">Status</label>
+          <select class="form-select" id="statusField" name="status" required>
+            <option value="">Select status…</option>
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <%# Optional description %>
+        <div class="mb-3">
+          <label for="descriptionField" class="form-label">Description (optional)</label>
+          <textarea class="form-control" id="descriptionField" name="description"
+                    rows="3" placeholder="Any notes about the assignment…"></textarea>
+        </div>
+
+        <%# Submit and cancel buttons %>
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Add Assignment
+        </button>
+        <a href="/assignments" class="btn btn-warning">
+          <i class="fas fa-xmark"></i> Cancel
+        </a>
+
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,19 @@
+<%# About page - describes the app and the tech stack %>
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+
+<main class="container my-5">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <h1><%= title %></h1>
+      <p class="lead">A simple directory for managing your academic workload.</p>
+      <p>
+        Built with Node.js, ExpressJS, MongoDB Atlas, EJS, and Bootstrap.
+        Add assignments as they are handed out, update their status as you make progress,
+        and delete them once they're submitted.
+      </p>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

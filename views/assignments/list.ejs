@@ -1,0 +1,82 @@
+<%# READ - table of all assignments with Edit/Delete buttons per row %>
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<main class="container my-5">
+  <div class="row">
+    <div class="col-md-10 offset-md-1">
+
+      <%# Heading and Add button on the same line %>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1><%= title %></h1>
+        <a href="/assignments/add" class="btn btn-primary">
+          <i class="fas fa-plus-circle"></i> Add Assignment
+        </a>
+      </div>
+
+      <%# If the collection is empty, show a friendly message instead of a table %>
+      <% if (assignmentList.length === 0) { %>
+        <div class="alert alert-info">
+          No assignments yet. Click <strong>Add Assignment</strong> to create your first one.
+        </div>
+      <% } else { %>
+
+        <table class="table table-bordered table-striped align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th class="text-center">Title</th>
+              <th class="text-center">Course</th>
+              <th class="text-center">Due Date</th>
+              <th class="text-center">Priority</th>
+              <th class="text-center">Status</th>
+              <th class="text-center">Description</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <%# Loop through each assignment returned from MongoDB %>
+            <% for (let count = 0; count < assignmentList.length; count++) { %>
+              <tr>
+                <td class="text-center"><%= assignmentList[count].title %></td>
+                <td class="text-center"><%= assignmentList[count].course %></td>
+                <td class="text-center"><%= assignmentList[count].dueDate %></td>
+
+                <%# Priority shown as a coloured badge: red / yellow / green %>
+                <td class="text-center">
+                  <% if (assignmentList[count].priority === 'High') { %>
+                    <span class="badge bg-danger"><%= assignmentList[count].priority %></span>
+                  <% } else if (assignmentList[count].priority === 'Medium') { %>
+                    <span class="badge bg-warning text-dark"><%= assignmentList[count].priority %></span>
+                  <% } else { %>
+                    <span class="badge bg-success"><%= assignmentList[count].priority %></span>
+                  <% } %>
+                </td>
+
+                <td class="text-center"><%= assignmentList[count].status %></td>
+
+                <%# description is optional - show blank if missing %>
+                <td class="text-center"><%= assignmentList[count].description || '' %></td>
+
+                <%# Edit/Delete links pass the document's _id in the URL %>
+                <td class="text-center">
+                  <a href="/assignments/edit/<%= assignmentList[count]._id %>" class="btn btn-sm btn-primary">
+                    <i class="fas fa-pen-to-square"></i> Edit
+                  </a>
+                  <a href="/assignments/delete/<%= assignmentList[count]._id %>" class="btn btn-sm btn-danger">
+                    <i class="fas fa-trash"></i> Delete
+                  </a>
+                </td>
+              </tr>
+            <% } %>
+
+          </tbody>
+        </table>
+
+      <% } %>
+
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
