@@ -6,8 +6,6 @@ const passport = require('passport');
 const DB = require('./db');
 
 const app = express();
-
-const app = express();
 app.set('trust proxy', 1); // Trust Render's proxy for HTTPS
 
 // --- MongoDB connection ---
