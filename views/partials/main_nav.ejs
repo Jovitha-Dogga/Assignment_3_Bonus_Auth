@@ -27,6 +27,31 @@
             <i class="fas fa-circle-info"></i> About
           </a>
         </li>
+
+                <!-- Auth Links -->
+        <% if (user) { %>
+          <li class="nav-item">
+            <span class="navbar-text text-light mx-3">
+              Welcome, <%= user.displayName %>
+            </span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-warning" href="/auth/logout">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+          </li>
+        <% } else { %>
+          <li class="nav-item">
+            <a class="nav-link text-info" href="/auth/google">
+              <i class="fab fa-google"></i> Login with Google
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-light" href="/auth/github">
+              <i class="fab fa-github"></i> Login with GitHub
+            </a>
+          </li>
+        <% } %>
       </ul>
     </div>
   </div>

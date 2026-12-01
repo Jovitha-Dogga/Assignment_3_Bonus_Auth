@@ -2,8 +2,17 @@ const express = require('express');
 const router = express.Router();
 const Assignment = require('../models/assignment');
 
-// READ
-// GET /assignments - listing every assignment in the collection
+// --- AUTH MIDDLEWARE ---
+// Checks if the user is logged in. If not, kicks them back to the home page.
+function ensureAuthenticated(req, res, next) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.redirect('/');
+}
+
+// ------------------ READ ------------------
+// GET /assignments — list every assignment (Public - anyone can view)
 router.get('/', async (req, res, next) => {
   try {
     const assignmentList = await Assignment.find();
@@ -17,14 +26,14 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// CREATE
-// GET /assignments/add - showing the empty form
-router.get('/add', (req, res) => {
+// ------------------ CREATE ------------------
+// GET /assignments/add — show the empty form (Protected)
+router.get('/add', ensureAuthenticated, (req, res) => {
   res.render('assignments/add', { title: 'Add Assignment' });
 });
 
-// POST /assignments/add - building the document from req.body and saving it
-router.post('/add', async (req, res, next) => {
+// POST /assignments/add — build the document from req.body and save (Protected)
+router.post('/add', ensureAuthenticated, async (req, res, next) => {
   try {
     const newAssignment = new Assignment({
       title:       req.body.title,
@@ -42,9 +51,9 @@ router.post('/add', async (req, res, next) => {
   }
 });
 
-// UPDATE 
-// GET /assignments/edit/:id - fetch the doc and pre-fill the form
-router.get('/edit/:id', async (req, res, next) => {
+// ------------------ UPDATE ------------------
+// GET /assignments/edit/:id — fetch the doc and pre-fill the form (Protected)
+router.get('/edit/:id', ensureAuthenticated, async (req, res, next) => {
   try {
     const id = req.params.id;
     const assignment = await Assignment.findById(id);
@@ -65,8 +74,8 @@ router.get('/edit/:id', async (req, res, next) => {
   }
 });
 
-// POST /assignments/edit/:id - apply the submitted fields
-router.post('/edit/:id', async (req, res, next) => {
+// POST /assignments/edit/:id — apply the submitted fields (Protected)
+router.post('/edit/:id', ensureAuthenticated, async (req, res, next) => {
   try {
     const id = req.params.id;
     const updated = {
@@ -85,9 +94,9 @@ router.post('/edit/:id', async (req, res, next) => {
   }
 });
 
-// DELETE
-// GET /assignments/delete/:id - show the confirmation page (required by the rubric)
-router.get('/delete/:id', async (req, res, next) => {
+// ------------------ DELETE ------------------
+// GET /assignments/delete/:id — show the confirmation page (Protected)
+router.get('/delete/:id', ensureAuthenticated, async (req, res, next) => {
   try {
     const id = req.params.id;
     const assignment = await Assignment.findById(id);
@@ -108,8 +117,8 @@ router.get('/delete/:id', async (req, res, next) => {
   }
 });
 
-// POST /assignments/delete/:id - actually delete
-router.post('/delete/:id', async (req, res, next) => {
+// POST /assignments/delete/:id — actually delete (Protected)
+router.post('/delete/:id', ensureAuthenticated, async (req, res, next) => {
   try {
     const id = req.params.id;
     await Assignment.deleteOne({ _id: id });

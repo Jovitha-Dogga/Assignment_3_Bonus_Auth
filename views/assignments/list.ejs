@@ -1,4 +1,4 @@
-<%# READ - table of all assignments with Edit/Delete buttons per row %>
+<%# READ — table of all assignments with Edit/Delete buttons per row %>
 <%- include('../partials/header') %>
 <%- include('../partials/main_nav') %>
 
@@ -9,15 +9,24 @@
       <%# Heading and Add button on the same line %>
       <div class="d-flex justify-content-between align-items-center mb-3">
         <h1><%= title %></h1>
-        <a href="/assignments/add" class="btn btn-primary">
-          <i class="fas fa-plus-circle"></i> Add Assignment
-        </a>
+        
+        <%# Only show the Add button if the user is logged in %>
+        <% if (user) { %>
+          <a href="/assignments/add" class="btn btn-primary">
+            <i class="fas fa-plus-circle"></i> Add Assignment
+          </a>
+        <% } %>
       </div>
 
       <%# If the collection is empty, show a friendly message instead of a table %>
       <% if (assignmentList.length === 0) { %>
         <div class="alert alert-info">
-          No assignments yet. Click <strong>Add Assignment</strong> to create your first one.
+          No assignments yet. 
+          <% if (user) { %>
+            Click <strong>Add Assignment</strong> to create your first one.
+          <% } else { %>
+            Please log in to add an assignment.
+          <% } %>
         </div>
       <% } else { %>
 
@@ -55,17 +64,21 @@
 
                 <td class="text-center"><%= assignmentList[count].status %></td>
 
-                <%# description is optional - show blank if missing %>
+                <%# description is optional — show blank if missing %>
                 <td class="text-center"><%= assignmentList[count].description || '' %></td>
 
-                <%# Edit/Delete links pass the document's _id in the URL %>
+                <%# Action buttons — only show if logged in %>
                 <td class="text-center">
-                  <a href="/assignments/edit/<%= assignmentList[count]._id %>" class="btn btn-sm btn-primary">
-                    <i class="fas fa-pen-to-square"></i> Edit
-                  </a>
-                  <a href="/assignments/delete/<%= assignmentList[count]._id %>" class="btn btn-sm btn-danger">
-                    <i class="fas fa-trash"></i> Delete
-                  </a>
+                  <% if (user) { %>
+                    <a href="/assignments/edit/<%= assignmentList[count]._id %>" class="btn btn-sm btn-primary">
+                      <i class="fas fa-pen-to-square"></i> Edit
+                    </a>
+                    <a href="/assignments/delete/<%= assignmentList[count]._id %>" class="btn btn-sm btn-danger">
+                      <i class="fas fa-trash"></i> Delete
+                    </a>
+                  <% } else { %>
+                    <span class="text-muted small">View Only</span>
+                  <% } %>
                 </td>
               </tr>
             <% } %>

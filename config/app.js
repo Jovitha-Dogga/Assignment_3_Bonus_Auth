@@ -1,11 +1,13 @@
 const express = require('express');
 const path = require('path');
 const mongoose = require('mongoose');
+const session = require('express-session');
+const passport = require('passport');
 const DB = require('./db');
 
 const app = express();
 
-// --- MongoDB connection (lecture pattern: on('error') + once('open')) ---
+// --- MongoDB connection ---
 mongoose.connect(DB.uri);
 mongoose.connection.on('error', (err) => {
   console.error('MongoDB connection error:', err.message);
@@ -14,25 +16,45 @@ mongoose.connection.once('open', () => {
   console.log('Connected to MongoDB Atlas');
 });
 
-// --- View engine: EJS, this views folder one level up from config/ ---
+// --- View engine ---
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '../views'));
 
-// --- Body parsing for form POSTs ---
+// --- Body parsing & static files ---
 app.use(express.urlencoded({ extended: true }));
-
-// --- Static assets (CSS) served from public/ ---
 app.use(express.static(path.join(__dirname, '../public')));
 
-// --- The routers ---
+// --- Authentication Setup ---
+// 1. Setup Session
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'fallback_secret',
+  resave: false,
+  saveUninitialized: false
+}));
+
+// 2. Initialize Passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+// 3. Load Passport Config (pass passport into the function)
+require('./passport')(passport);
+
+// 4. Make the logged-in user available to ALL EJS views automatically
+app.use((req, res, next) => {
+  res.locals.user = req.user || null;
+  next();
+});
+
+// --- Routers ---
 const indexRouter = require('../routers/index');
 const assignmentRouter = require('../routers/assignment');
+const authRouter = require('../routers/auth'); // NEW
 
 app.use('/', indexRouter);
 app.use('/assignments', assignmentRouter);
+app.use('/auth', authRouter); // NEW
 
-// --- The 404 handler: any unmatched route renders the shared error page ---
-// The "title" key is required because partials/header.ejs and main_nav.ejs both use it.
+// --- Error handlers ---
 app.use((req, res) => {
   res.status(404).render('error', {
     title: 'Page Not Found',
@@ -41,7 +63,6 @@ app.use((req, res) => {
   });
 });
 
-// --- The cgit add server.js config/db.js config/app.jsentral error handler: any next(err) from a router lands here ---
 app.use((err, req, res, next) => {
   console.error('Server error:', err);
   res.status(500).render('error', {
